@@ -128,10 +128,10 @@ def build(slug, date, outdir, slugs):
     cover = cards[0]['photo']
     cities = sorted({c['city'] for c in cards})
     slides = [{'type': 'cover', 'photo': cover, 'pos': 'center 25%', 'tag': 'Знакомство с мастерами',
-               'title': 'Мастера недели\n*на PRO-BODY.KZ*', 'sub': ' и '.join(cities) + '. Программы и цены — из анкет на сайте.'}]
+               'title': 'Мастера недели\n*на PRO-BODY.KZ*', 'sub': (', '.join(cities[:-1]) + ' и ' + cities[-1] if len(cities) > 1 else cities[0]) + '. Программы и цены — из анкет на сайте.'}]
     slides += cards
     slides.append({'type': 'cta', 'title': 'Выбери\nсвоего мастера', 'body': 'Найди мастера по имени в поиске на сайте — там фото, все программы и контакты для записи.',
-                   'btn': 'pro-body.kz', 'chips': ['Алматы', 'Астана', f'{len(a)} анкет онлайн']})
+                   'btn': 'pro-body.kz', 'chips': ['Алматы', 'Астана', f'{len(a)} ' + ('анкета' if len(a)%10==1 and len(a)%100!=11 else 'анкеты' if len(a)%10 in (2,3,4) and len(a)%100 not in (12,13,14) else 'анкет') + ' онлайн']})
     sp = os.path.join(base, slug + '.json')
     json.dump({'slug': slug, 'slides': slides}, open(sp, 'w'), ensure_ascii=False, indent=1)
     subprocess.run(['python3', os.path.join(REPO, 'tools/carousels/render.py'), sp, outdir], check=True, stdout=subprocess.DEVNULL)
